@@ -149,7 +149,7 @@ def main():
         sys.exit(1)
 
     print("\n" + "=" * 60)
-    print("STAGE 3: OpenMP Primitive Addition (ISRC LLM API + expert rules)")
+    print("STAGE 3: OpenMP Primitive Addition (LLM API + expert rules)")
     print("=" * 60)
     rc, out, err = run(
         ["python3", PRIM_ADDER, "--src", BASE_SRC, "--dep", DEP_JSON,

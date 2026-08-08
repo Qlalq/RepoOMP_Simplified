@@ -50,17 +50,16 @@ See [`README.install`](benchmark/NPB3.0-omp-C/Doc/README.install) for NPB instal
 Required:
 
 - Python 3
-- Python package `openai`
 - Clang with `-S -emit-llvm` support
 - GCC with OpenMP support
 - GNU Make
 - uftrace
-- Network access to an ISRC OpenAI-compatible API
+- Network access to an OpenAI-compatible API
 
-The repo has no `requirements.txt` or `pyproject.toml`. Python dependency versions are not pinned. Install the client:
+Install Python dependencies:
 
 ```bash
-python3 -m pip install openai
+pip install -r requirements.txt
 ```
 
 Check local tools:
@@ -334,7 +333,7 @@ The current pipeline has no candidate version management or auto-restore. To pre
 
 ## 11. License and citation
 
-The root directory has no unified license. `benchmark/bots/LICENSE` applies only to the BOTS subtree. The NPB subtree retains its own notices and accompanying docs. See [`benchmark/NPB3.0-omp-C/README`](benchmark/NPB3.0-omp-C/README) for details. Before using or distributing benchmark code, check each upstream license and notice separately.
+Code in this repo is Apache 2.0 licensed (see [LICENSE](LICENSE)). `benchmark/bots/LICENSE` applies only to the BOTS subtree. The NPB subtree retains its own notices. See [`benchmark/NPB3.0-omp-C/README`](benchmark/NPB3.0-omp-C/README) for details.
 
 ```bibtex
 @misc{qian2026repoomprepositoryawarehotspotopenmp,

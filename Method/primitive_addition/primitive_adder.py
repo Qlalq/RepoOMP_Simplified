@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OpenMP primitive addition via ISRC LLM API + expert rules.
+"""OpenMP primitive addition via LLM API + expert rules.
 
 Consumes dependency analysis JSON + hotspot JSON + source, asks the LLM to
 insert OpenMP pragmas, constrained by expert rules so the output is correct
@@ -20,7 +20,7 @@ try:
 except ImportError:
     OpenAI = None
 
-API_BASE = os.environ.get("REPOOMP_API_BASE", "https://llmapi.isrc.ac.cn/v1")
+API_BASE = os.environ.get("REPOOMP_API_BASE", "")
 API_KEY = os.environ.get("REPOOMP_API_KEY", "")
 MODEL = os.environ.get("REPOOMP_MODEL", "DeepSeek-V4-Flash-0731")
 

@@ -255,7 +255,7 @@ def llm_transform(source, out_dir, name, dep_json=None, hot_json=None):
     """Run primitive_adder.py (LLM path). Return (ok, candidate_path, error)."""
     env = dict(os.environ)
     if not env.get("REPOOMP_API_KEY"):
-        env["REPOOMP_API_KEY"] = env.get("ISRC_API_KEY", "")
+        env["REPOOMP_API_KEY"] = env.get("REPOOMP_API_KEY", "")
     if not env["REPOOMP_API_KEY"]:
         return False, None, "API key not set, skipping LLM"
     candidate = out_dir / f"{name}_llm.c"

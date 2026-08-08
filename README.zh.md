@@ -48,17 +48,16 @@ NPB 原始安装说明见 [`README.install`](benchmark/NPB3.0-omp-C/Doc/README.i
 需要：
 
 - Python 3
-- Python 包 `openai`
 - Clang，支持 `-S -emit-llvm`
 - GCC，支持 OpenMP
 - GNU Make
 - uftrace
-- 可访问 ISRC OpenAI-compatible API 的网络环境
+- 可访问 OpenAI-compatible API 的网络环境
 
-仓库没有 `requirements.txt` 或 `pyproject.toml`，Python 依赖版本未锁定。安装 Python 客户端：
+安装 Python 依赖：
 
 ```bash
-python3 -m pip install openai
+pip install -r requirements.txt
 ```
 
 先检查本地工具：
@@ -332,7 +331,7 @@ README.zh.md             Chinese version
 
 ## 11. 许可证和引用
 
-根目录没有统一许可证。`benchmark/bots/LICENSE` 只适用于 BOTS 子树。NPB 子树保留自身声明和随附文档，相关信息见 [`benchmark/NPB3.0-omp-C/README`](benchmark/NPB3.0-omp-C/README)。使用或分发基准代码前，分别确认对应上游许可证和声明。
+本仓库代码使用 Apache 2.0 许可证（见 [LICENSE](LICENSE)）。`benchmark/bots/LICENSE` 仅适用于 BOTS 子树。NPB 子树保留自身声明，详见 [`benchmark/NPB3.0-omp-C/README`](benchmark/NPB3.0-omp-C/README)。
 
 ```bibtex
 @misc{qian2026repoomprepositoryawarehotspotopenmp,
