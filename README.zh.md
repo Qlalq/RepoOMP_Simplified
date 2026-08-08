@@ -45,18 +45,19 @@ NPB 原始安装说明见 [`README.install`](benchmark/NPB3.0-omp-C/Doc/README.i
 
 ## 3. 环境准备
 
-系统依赖：
-
-- **Clang**（支持 `-S -emit-llvm`），用于 LLVM IR 生成
-- **GCC**，支持 OpenMP
-- **GNU Make**
-- **uftrace**（https://github.com/namhyung/uftrace）用于性能热点分析
-
-安装 Python 依赖：
+运行 setup 脚本一键安装所有依赖：
 
 ```bash
-pip install -r requirements.txt
+bash setup.sh
 ```
+
+自动安装：
+
+- **Clang**（LLVM IR 生成）
+- **GCC**，支持 OpenMP
+- **GNU Make**
+- **uftrace**（性能热点分析）
+- Python 包 `openai`
 
 设置 API 凭据（LLM 改写需要）：
 

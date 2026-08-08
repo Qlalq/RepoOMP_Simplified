@@ -47,18 +47,19 @@ See [`README.install`](benchmark/NPB3.0-omp-C/Doc/README.install) for NPB instal
 
 ## 3. Prerequisites
 
-System dependencies:
-
-- **Clang** (with `-S -emit-llvm`), for LLVM IR generation
-- **GCC** with OpenMP support
-- **GNU Make**
-- **uftrace** (https://github.com/namhyung/uftrace) for performance hotspot analysis
-
-Install Python dependencies:
+Run the setup script to install all dependencies:
 
 ```bash
-pip install -r requirements.txt
+bash setup.sh
 ```
+
+This installs:
+
+- **Clang** (LLVM IR generation)
+- **GCC** with OpenMP
+- **GNU Make**
+- **uftrace** (performance hotspot analysis)
+- Python package `openai`
 
 Set API credentials for LLM-based transformation:
 
