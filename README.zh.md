@@ -334,7 +334,17 @@ README.zh.md             Chinese version
 
 根目录没有统一许可证。`benchmark/bots/LICENSE` 只适用于 BOTS 子树。NPB 子树保留自身声明和随附文档，相关信息见 [`benchmark/NPB3.0-omp-C/README`](benchmark/NPB3.0-omp-C/README)。使用或分发基准代码前，分别确认对应上游许可证和声明。
 
-论文元数据未随当前仓库提供。
+```bibtex
+@misc{qian2026repoomprepositoryawarehotspotopenmp,
+      title={RepoOMP: Repository-Aware Hotspot OpenMP Parallelization via Dependency-Aware Context Reduction}, 
+      author={Yongjie Qian and Ke Gao and Zhibin Zhang and Shaohui Peng and Ling Li},
+      year={2026},
+      eprint={2608.05855},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/2608.05855}, 
+}
+```
 
 ## 12. 方法实现入口
 
@@ -349,6 +359,14 @@ python3 Method/primitive_addition/benchmark_matrix.py --suite bots --threads 4 -
 
 `benchmark_matrix.py` 对 NPB 使用 `method_data/NPB/NPB_RepoOMP/*_aaai.c`，对 BOTS 使用 8 个有 `_aaai.c` 参考的应用。BOTS 矩阵当前验证源码语法，完整运行仍需按 `benchmark/bots/run/run-*.sh` 的应用版本名执行。NPB 参考矩阵必须逐项核对 Class A/B 参数，Class W 通过不代表 Method.md 的 Class A/B 验收通过。
 
-论文元数据未随当前仓库提供。
-
-TODO：补充论文标题、作者、会议或期刊、版本、DOI 和正式引用格式。
+```bibtex
+@misc{qian2026repoomprepositoryawarehotspotopenmp,
+      title={RepoOMP: Repository-Aware Hotspot OpenMP Parallelization via Dependency-Aware Context Reduction}, 
+      author={Yongjie Qian and Ke Gao and Zhibin Zhang and Shaohui Peng and Ling Li},
+      year={2026},
+      eprint={2608.05855},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/2608.05855}, 
+}
+```

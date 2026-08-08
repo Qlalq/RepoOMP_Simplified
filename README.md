@@ -336,7 +336,17 @@ The current pipeline has no candidate version management or auto-restore. To pre
 
 The root directory has no unified license. `benchmark/bots/LICENSE` applies only to the BOTS subtree. The NPB subtree retains its own notices and accompanying docs. See [`benchmark/NPB3.0-omp-C/README`](benchmark/NPB3.0-omp-C/README) for details. Before using or distributing benchmark code, check each upstream license and notice separately.
 
-Paper metadata is not included in this repo.
+```bibtex
+@misc{qian2026repoomprepositoryawarehotspotopenmp,
+      title={RepoOMP: Repository-Aware Hotspot OpenMP Parallelization via Dependency-Aware Context Reduction}, 
+      author={Yongjie Qian and Ke Gao and Zhibin Zhang and Shaohui Peng and Ling Li},
+      year={2026},
+      eprint={2608.05855},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/2608.05855}, 
+}
+```
 
 ## 12. Method implementation entry points
 
@@ -351,6 +361,14 @@ python3 Method/primitive_addition/benchmark_matrix.py --suite bots --threads 4 -
 
 `benchmark_matrix.py` uses `method_data/NPB/NPB_RepoOMP/*_aaai.c` for NPB and 8 apps with `_aaai.c` references for BOTS. The BOTS matrix currently validates source syntax. Full runs still need app version names from `benchmark/bots/run/run-*.sh`. NPB reference matrix must check Class A/B parameters per program. Class W passing does not mean Method.md Class A/B acceptance passes.
 
-Paper metadata is not included in this repo.
-
-TODO: Add paper title, authors, venue, version, DOI, and formal citation format.
+```bibtex
+@misc{qian2026repoomprepositoryawarehotspotopenmp,
+      title={RepoOMP: Repository-Aware Hotspot OpenMP Parallelization via Dependency-Aware Context Reduction}, 
+      author={Yongjie Qian and Ke Gao and Zhibin Zhang and Shaohui Peng and Ling Li},
+      year={2026},
+      eprint={2608.05855},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/2608.05855}, 
+}
+```
