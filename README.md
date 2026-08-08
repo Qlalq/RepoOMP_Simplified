@@ -47,19 +47,25 @@ See [`README.install`](benchmark/NPB3.0-omp-C/Doc/README.install) for NPB instal
 
 ## 3. Prerequisites
 
-Required:
+System dependencies:
 
-- Python 3
-- Clang with `-S -emit-llvm` support
-- GCC with OpenMP support
-- GNU Make
-- uftrace
-- Network access to an OpenAI-compatible API
+- **Clang** (with `-S -emit-llvm`), for LLVM IR generation
+- **GCC** with OpenMP support
+- **GNU Make**
+- **uftrace** (https://github.com/namhyung/uftrace) for performance hotspot analysis
 
 Install Python dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Set API credentials for LLM-based transformation:
+
+```bash
+export REPOOMP_API_KEY='your key'
+export REPOOMP_API_BASE='https://your-api-endpoint/v1'
+export REPOOMP_MODEL='your-model'
 ```
 
 Check local tools:
@@ -347,27 +353,6 @@ Code in this repo is Apache 2.0 licensed (see [LICENSE](LICENSE)). `benchmark/bo
 }
 ```
 
-## 12. Method implementation entry points
+## 12. Method entry points
 
-`Method/dependency_analysis/map_builder.py` builds a repo-level MAP JSON. `Method/dependency_analysis/route_router.py` runs High/Middle/Low routing after blocker propagation. `Method/dependency_analysis/stc_builder.py` serializes a five-field STC. `Method/verify.py` runs NPB compilation, function, and performance checks and restores source at the end. `Method/benchmark_matrix.py` runs NPB and BOTS reference matrices.
-
-```bash
-python3 Method/dependency_analysis/map_builder.py --root benchmark/NPB3.0-omp-C/CG --out res/method_run/map.json
-python3 Method/dependency_analysis/route_router.py --map res/method_run/map.json --out res/method_run/routes.json
-python3 Method/dependency_analysis/stc_builder.py --map res/method_run/map.json --routes res/method_run/routes.json --function FUNCTION_ID --out res/method_run/stc.json
-python3 Method/primitive_addition/benchmark_matrix.py --suite bots --threads 4 --out res/reports/matrix/bots.matrix.json
-```
-
-`benchmark_matrix.py` uses `method_data/NPB/NPB_RepoOMP/*_aaai.c` for NPB and 8 apps with `_aaai.c` references for BOTS. The BOTS matrix currently validates source syntax. Full runs still need app version names from `benchmark/bots/run/run-*.sh`. NPB reference matrix must check Class A/B parameters per program. Class W passing does not mean Method.md Class A/B acceptance passes.
-
-```bibtex
-@misc{qian2026repoomprepositoryawarehotspotopenmp,
-      title={RepoOMP: Repository-Aware Hotspot OpenMP Parallelization via Dependency-Aware Context Reduction}, 
-      author={Yongjie Qian and Ke Gao and Zhibin Zhang and Shaohui Peng and Ling Li},
-      year={2026},
-      eprint={2608.05855},
-      archivePrefix={arXiv},
-      primaryClass={cs.DC},
-      url={https://arxiv.org/abs/2608.05855}, 
-}
-```
+See [Method/README.md](Method/README.md) for offline tools (MAP, routing, STC, verification, reference matrix, reference-guided, prototype pipeline).

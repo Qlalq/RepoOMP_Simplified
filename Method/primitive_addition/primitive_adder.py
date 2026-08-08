@@ -22,7 +22,7 @@ except ImportError:
 
 API_BASE = os.environ.get("REPOOMP_API_BASE", "")
 API_KEY = os.environ.get("REPOOMP_API_KEY", "")
-MODEL = os.environ.get("REPOOMP_MODEL", "DeepSeek-V4-Flash-0731")
+MODEL = os.environ.get("REPOOMP_MODEL", "")
 
 
 # ---- expert rules ----------------------------------------------------------

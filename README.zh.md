@@ -45,14 +45,12 @@ NPB 原始安装说明见 [`README.install`](benchmark/NPB3.0-omp-C/Doc/README.i
 
 ## 3. 环境准备
 
-需要：
+系统依赖：
 
-- Python 3
-- Clang，支持 `-S -emit-llvm`
-- GCC，支持 OpenMP
-- GNU Make
-- uftrace
-- 可访问 OpenAI-compatible API 的网络环境
+- **Clang**（支持 `-S -emit-llvm`），用于 LLVM IR 生成
+- **GCC**，支持 OpenMP
+- **GNU Make**
+- **uftrace**（https://github.com/namhyung/uftrace）用于性能热点分析
 
 安装 Python 依赖：
 
@@ -60,7 +58,15 @@ NPB 原始安装说明见 [`README.install`](benchmark/NPB3.0-omp-C/Doc/README.i
 pip install -r requirements.txt
 ```
 
-先检查本地工具：
+设置 API 凭据（LLM 改写需要）：
+
+```bash
+export REPOOMP_API_KEY='your key'
+export REPOOMP_API_BASE='https://your-api-endpoint/v1'
+export REPOOMP_MODEL='your-model'
+```
+
+检查本地工具：
 
 ```bash
 python3 --version
@@ -345,27 +351,6 @@ README.zh.md             Chinese version
 }
 ```
 
-## 12. 方法实现入口
+## 12. 方法入口
 
-`Method/dependency_analysis/map_builder.py` 构建仓库级 MAP JSON，`Method/dependency_analysis/route_router.py` 执行 blocker 传播后的 High、Middle、Low 路由，`Method/dependency_analysis/stc_builder.py` 序列化五字段 STC，`Method/verify.py` 执行 NPB 编译、功能、性能检查并在结束时恢复源码，`Method/benchmark_matrix.py` 执行 NPB 和 BOTS 参考矩阵。
-
-```bash
-python3 Method/dependency_analysis/map_builder.py --root benchmark/NPB3.0-omp-C/CG --out res/method_run/map.json
-python3 Method/dependency_analysis/route_router.py --map res/method_run/map.json --out res/method_run/routes.json
-python3 Method/dependency_analysis/stc_builder.py --map res/method_run/map.json --routes res/method_run/routes.json --function FUNCTION_ID --out res/method_run/stc.json
-python3 Method/primitive_addition/benchmark_matrix.py --suite bots --threads 4 --out res/reports/matrix/bots.matrix.json
-```
-
-`benchmark_matrix.py` 对 NPB 使用 `method_data/NPB/NPB_RepoOMP/*_aaai.c`，对 BOTS 使用 8 个有 `_aaai.c` 参考的应用。BOTS 矩阵当前验证源码语法，完整运行仍需按 `benchmark/bots/run/run-*.sh` 的应用版本名执行。NPB 参考矩阵必须逐项核对 Class A/B 参数，Class W 通过不代表 Method.md 的 Class A/B 验收通过。
-
-```bibtex
-@misc{qian2026repoomprepositoryawarehotspotopenmp,
-      title={RepoOMP: Repository-Aware Hotspot OpenMP Parallelization via Dependency-Aware Context Reduction}, 
-      author={Yongjie Qian and Ke Gao and Zhibin Zhang and Shaohui Peng and Ling Li},
-      year={2026},
-      eprint={2608.05855},
-      archivePrefix={arXiv},
-      primaryClass={cs.DC},
-      url={https://arxiv.org/abs/2608.05855}, 
-}
-```
+离线工具（MAP、路由、STC、验证、参考矩阵、参考引导、原型流水线）见 [Method/README.zh.md](Method/README.zh.md)。
