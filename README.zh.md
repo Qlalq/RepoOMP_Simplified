@@ -225,17 +225,16 @@ python3 Method/primitive_addition/primitive_adder.py \
 - `--dep` 必填，依赖 JSON
 - `--hot` 必填，热点 JSON
 - `--out` 必填，生成源码路径
-- `--model` 可选，默认 `gpt-5.6-sol`
+- `--model` 可选，默认值在脚本中设置。
+- `--api-base` 可选，默认值在脚本中设置。
 
 脚本从环境变量读取 API 配置，不把密钥写入源码：
 
 ```bash
-export REPOOMP_API_BASE='https://llmapi.isrc.ac.cn/v1'
 export REPOOMP_API_KEY='your key'
-export REPOOMP_MODEL='gpt-5.6-sol'
 ```
 
-`REPOOMP_API_BASE` 和 `REPOOMP_MODEL` 有默认值，`REPOOMP_API_KEY` 必须提供。缺少 `openai` 包或密钥时，脚本会明确失败。完整目标源码、分析摘要和规则会发送到远端 API。生成 prompt 写入 `<out>.prompt.txt`。输出会经过最多两次 `gcc -c -O0 -fopenmp` 检查，但编译通过不等于功能正确或性能更好。公开发布前应撤销历史中曾经暴露的密钥，并检查提交记录。
+`REPOOMP_API_KEY` 必须提供。`REPOOMP_API_BASE` 和 `REPOOMP_MODEL` 有默认值。缺少 `openai` 包或密钥时，脚本会明确失败。完整目标源码、分析摘要和规则会发送到远端 API。生成 prompt 写入 `<out>.prompt.txt`。输出会经过最多两次 `gcc -c -O0 -fopenmp` 检查，但编译通过不等于功能正确或性能更好。公开发布前应撤销历史中曾经暴露的密钥，并检查提交记录。
 
 ### 6.4 安装候选源码并验证
 

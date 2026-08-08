@@ -227,17 +227,16 @@ Arguments:
 - `--dep` Required. Dependency JSON.
 - `--hot` Required. Hotspot JSON.
 - `--out` Required. Output source path.
-- `--model` Optional. Default `gpt-5.6-sol`.
+- `--model` Optional. Default model set in script.
+- `--api-base` Optional. Default API base set in script.
 
 The script reads API config from environment variables, not from source code:
 
 ```bash
-export REPOOMP_API_BASE='https://llmapi.isrc.ac.cn/v1'
 export REPOOMP_API_KEY='your key'
-export REPOOMP_MODEL='gpt-5.6-sol'
 ```
 
-`REPOOMP_API_BASE` and `REPOOMP_MODEL` have defaults. `REPOOMP_API_KEY` is required. The script fails loudly if the `openai` package or the key is missing. Full target source, analysis summaries, and rules are sent to the remote API. The generated prompt is written to `<out>.prompt.txt`. Output passes up to two `gcc -c -O0 -fopenmp` checks, but passing compilation does not mean correct function or better performance. Before public release, revoke any keys that were exposed in commit history and check git history.
+`REPOOMP_API_KEY` is required. `REPOOMP_API_BASE` and `REPOOMP_MODEL` have defaults. The script fails loudly if the `openai` package or the key is missing. Full target source, analysis summaries, and rules are sent to the remote API. The generated prompt is written to `<out>.prompt.txt`. Output passes up to two `gcc -c -O0 -fopenmp` checks, but passing compilation does not mean correct function or better performance. Before public release, revoke any keys that were exposed in commit history and check git history.
 
 ### 6.4 Install candidate source and verify
 
