@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.prompt.txt
+.uftrace/
+*.o
+*.pg
+*.tsan
+gmon.out
+bin/
+benchmark/NPB3.0-omp-C/bin/
+benchmark/NPB3.0-omp-C/CG/npbparams.h
+benchmark/NPB3.0-omp-C/EP/npbparams.h
+test_output.txt
