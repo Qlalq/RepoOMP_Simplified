@@ -1,5 +1,7 @@
 # Method tools
 
+[中文版 (Chinese)](README.zh.md)
+
 Run from the repo root.
 
 ## MAP, routing, STC

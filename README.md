@@ -1,5 +1,7 @@
 # RepoOMP Simplified
 
+[中文版 (Chinese)](README.zh.md)
+
 RepoOMP generates OpenMP parallelization rewrites using a rule engine and LLM. It covers NPB and BOTS benchmarks.
 
 Method has three steps.
