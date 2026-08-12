@@ -14,7 +14,7 @@ All commands below use the repo root as working directory. Adjust paths if runni
 
 当前代码覆盖 NPB 8 个程序（bt, cg, ep, ft, is, lu, mg, sp）和 BOTS 8 个程序（alignment, fft, floorplan, health, nqueens, sort, sparselu, strassen）。
 
-- `Method/rule_transformer.py` 规则引擎处理 reduction 检测、嵌套循环、独立数组模式。不匹配则静默返回空。
+- `Method/primitive_addition/rule_transformer.py` 规则引擎处理 reduction 检测、嵌套循环、独立数组模式。不匹配则静默返回空。
 - `Method/run_all.py` 统一入口。规则优先，LLM 兜底，编译+功能验证+计时+`_aaai.c` 参考对比。
 - `Method/dependency_analysis/dependency_analyzer.py` 分析单个 C 文件，提取直接函数调用、全局变量读写、布尔依赖矩阵和启发式循环分类。
 - `Method/performance_analysis/hotspot_analyzer.py` 使用 uftrace self time、绝对 self-time 阈值和 top-N 提取热点。

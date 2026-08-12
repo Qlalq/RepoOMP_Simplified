@@ -16,7 +16,7 @@ All commands below use the repo root as working directory. Adjust paths if runni
 
 Current code covers 8 NPB programs (bt, cg, ep, ft, is, lu, mg, sp) and 8 BOTS programs (alignment, fft, floorplan, health, nqueens, sort, sparselu, strassen).
 
-- `Method/rule_transformer.py` Rule engine handles reduction detection, nested loops, and independent array patterns. Returns empty silently on mismatch.
+- `Method/primitive_addition/rule_transformer.py` Rule engine handles reduction detection, nested loops, and independent array patterns. Returns empty silently on mismatch.
 - `Method/run_all.py` Unified entry. Rules first, LLM fallback, compile + verify + time + `_aaai.c` reference compare.
 - `Method/dependency_analysis/dependency_analyzer.py` Analyzes a single C file, extracts direct function calls, global variable reads/writes, boolean dependency matrix, and heuristic loop classification.
 - `Method/performance_analysis/hotspot_analyzer.py` Uses uftrace self time, absolute self-time threshold, and top-N to extract hotspots.
