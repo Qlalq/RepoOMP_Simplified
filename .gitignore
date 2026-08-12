@@ -9,6 +9,15 @@ __pycache__/
 gmon.out
 bin/
 benchmark/NPB3.0-omp-C/bin/
-benchmark/NPB3.0-omp-C/CG/npbparams.h
-benchmark/NPB3.0-omp-C/EP/npbparams.h
+benchmark/NPB3.0-omp-C/*/npbparams.h
 test_output.txt
+draft/
+res/
+Method/draft/
+Method/res/
+Method/cg
+Method/cg_*
+Method/ft_*
+Method/sp_*
+Method/bots_*
+Method/npb_*
