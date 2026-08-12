@@ -28,7 +28,7 @@ Current code covers 8 NPB programs (bt, cg, ep, ft, is, lu, mg, sp) and 8 BOTS p
 NPB and BOTS directory layout.
 
 - `benchmark/NPB3.0-omp-C/` NPB 3.0 structured OpenMP C benchmarks. Each program directory contains `XXX_#_omp.c` (baseline) and `XXX_ori.c` (expert version).
-- `benchmark/bots/` BOTS subtree. Each program under `omp-tasks/` has a `Makefile`. Official run scripts are in `run/`.
+- `benchmark/bots/` BOTS subtree. Each program under `omp-tasks/` has a `Makefile`. Official run scripts are in `run/`. `benchmark/bots/serial_repo/` holds the serial baseline each BOTS program is compared against; regenerate it with `Method/gen_bots_serial.py`.
 - `method_data/NPB/NPB_RepoOMP/` and `method_data/BOTS/BOTS_RepoOMP/` contain `_aaai.c` reference sources.
 
 NPB build uses `benchmark/NPB3.0-omp-C/Makefile`. `make cg CLASS=W` produces `bin/cg.W`.

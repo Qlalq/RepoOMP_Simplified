@@ -22,6 +22,54 @@ def sha256(path):
     return h.hexdigest()
 
 
+def evaluate_batches(original_source, batches, compile_candidate, run_candidate,
+                     baseline_runs, candidate_runs=5, audit_path=None):
+    """Evaluate independent source batches with baseline threshold and rollback.
+
+    Callbacks receive source text and return compile status or workload result.
+    """
+    def best(values):
+        finite = [float(v) for v in values if v is not None and __import__('math').isfinite(float(v))]
+        return min(finite) if finite else None
+    baseline = list(baseline_runs(original_source))
+    baseline_best = best(baseline)
+    audit = {"baseline_runs": baseline, "baseline_best": baseline_best,
+             "batches": [], "final_hash": hashlib.sha256(original_source.encode()).hexdigest()}
+    accepted_source = original_source
+    if baseline_best is None:
+        audit["error"] = "baseline failure"
+    else:
+        for index, batch in enumerate(batches):
+            candidate = batch(accepted_source) if callable(batch) else batch
+            entry = {"batch": index, "candidate_hash": hashlib.sha256(candidate.encode()).hexdigest()}
+            try:
+                entry["compiled"] = bool(compile_candidate(candidate))
+                if not entry["compiled"]:
+                    entry["rollback_reason"] = "compile failure"
+                    audit["batches"].append(entry); continue
+                result = run_candidate(candidate, candidate_runs)
+                if isinstance(result, dict) and result.get("verified") is False:
+                    times = list(result.get("times", []))
+                    candidate_best = None
+                else:
+                    times = list(result.get("times", result) if isinstance(result, dict) else result)
+                    candidate_best = best(times)
+                entry.update({"runs": times, "candidate_best": candidate_best,
+                              "threshold": baseline_best, "accepted": candidate_best is not None and candidate_best <= baseline_best})
+                if entry["accepted"]:
+                    accepted_source = candidate
+                else:
+                    entry["rollback_reason"] = "correctness, nonfinite, or slower than baseline"
+            except Exception as exc:
+                entry.update({"accepted": False, "rollback_reason": str(exc)})
+            audit["batches"].append(entry)
+    audit["final_hash"] = hashlib.sha256(accepted_source.encode()).hexdigest()
+    if audit_path:
+        Path(audit_path).parent.mkdir(parents=True, exist_ok=True)
+        Path(audit_path).write_text(json.dumps(audit, indent=2))
+    return accepted_source, audit
+
+
 def verify_npb(source, benchmark_root, name="cg", cls="W", threads=4, runs=5, workdir=None):
     root = Path(benchmark_root).resolve(); src = Path(source).resolve(); target = root / name.upper() / f"{name}.c"
     backup = target.with_suffix(target.suffix + ".repoomp-backup")

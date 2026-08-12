@@ -5,6 +5,7 @@ Uses Bear compilation database when present. Falls back to conservative C
 source scanning so NPB and BOTS can run without tree-sitter.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -19,6 +20,33 @@ KEYWORDS = {"if", "for", "while", "switch", "return", "sizeof", "defined"}
 FUNC_RE = re.compile(r"(?:^|\n)\s*(?:static\s+|extern\s+|inline\s+|const\s+|unsigned\s+|signed\s+|long\s+|short\s+|double\s+|float\s+|int\s+|void\s+|char\s+|struct\s+\w+\s+)+([A-Za-z_]\w*)\s*\([^;{}]*\)\s*\{")
 CALL_RE = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
 GLOBAL_RE = re.compile(r"^\s*(?:static\s+)?(?:const\s+)?(?:unsigned\s+|signed\s+|long\s+|short\s+)*(?:int|float|double|char|void|struct\s+\w+)[^;(){}]*\b([A-Za-z_]\w*)\s*(?:\[[^]]*\])?\s*(?:=|;)")
+
+
+def stable_key(*parts):
+    value = "\x1f".join(str(part) for part in parts)
+    return hashlib.sha1(value.encode("utf-8")).hexdigest()[:16]
+
+
+def source_span(text, start, end):
+    start_line = text.count("\n", 0, start) + 1
+    end_line = text.count("\n", 0, max(start, end - 1)) + 1
+    line_start = text.rfind("\n", 0, start) + 1
+    end_line_start = text.rfind("\n", 0, max(start, end - 1)) + 1
+    return {"start_line": start_line, "start_column": start - line_start + 1,
+            "end_line": end_line, "end_column": end - end_line_start + 1,
+            "start_offset": start, "end_offset": end}
+
+
+def independent_batches(items, conflicts):
+    batches = []
+    for item in sorted(items):
+        for batch in batches:
+            if all(other not in conflicts.get(item, set()) and item not in conflicts.get(other, set()) for other in batch):
+                batch.append(item)
+                break
+        else:
+            batches.append([item])
+    return batches
 
 
 def _files(root):
@@ -85,7 +113,9 @@ def build_map(root, out, compile_db=None):
             line = text.count("\n", 0, start) + 1
             fid = f"function:{rel}:{name}:{line}"
             attrs = _attrs(name, body, set(globals_))
-            node = {"id": fid, "kind": "function", "name": name, "file": rel, "line": line, "end_line": text.count("\n", 0, end) + 1, **attrs}
+            span = source_span(text, start, end)
+            evidence_id = "evidence:function:" + stable_key(rel, name, start, end)
+            node = {"id": fid, "kind": "function", "name": name, "file": rel, "line": line, "end_line": text.count("\n", 0, end) + 1, "span": span, "evidence_id": evidence_id, "evidence": {"id": evidence_id, "source": rel, "span": span}, "hotspot_match_keys": sorted({name, fid, rel + ":" + name}), **attrs}
             nodes.append(node); funcs_by_name[name].append(node)
             edges.append({"source": file_id, "target": fid, "kind": "contains"})
     known = set(funcs_by_name)
@@ -102,6 +132,7 @@ def build_map(root, out, compile_db=None):
     children = defaultdict(set)
     for e in edges:
         if e["kind"] == "calls": children[e["source"]].add(e["target"])
+    conflicts = defaultdict(set)
     for fid, n in funcs.items():
         blockers = set()
         if n["global_writes"]: blockers.add("shared-state-write")
@@ -124,7 +155,11 @@ def build_map(root, out, compile_db=None):
             q.extend(children[child])
         n["blockers"] = sorted(blockers)
         n["reachable_callers"] = sorted(x["id"] for x in funcs.values() if fid in children[x["id"]])
-    graph = {"schema": "repoomp.map.v1", "root": root, "compile_database": os.path.abspath(compile_db) if compile_db else None, "repository": {"id": "repository:" + os.path.basename(root), "path": root}, "files": files, "nodes": nodes, "edges": edges}
+        for other, other_node in funcs.items():
+            if other != fid and ((set(n["global_reads"]) | set(n["global_writes"])) & (set(other_node["global_reads"]) | set(other_node["global_writes"])) or other in children[fid] or fid in children[other]):
+                conflicts[fid].add(other)
+    batches = independent_batches(list(funcs), conflicts)
+    graph = {"schema": "repoomp.map.v1", "root": root, "compile_database": os.path.abspath(compile_db) if compile_db else None, "repository": {"id": "repository:" + os.path.basename(root), "path": root}, "files": files, "nodes": nodes, "edges": edges, "independent_batches": batches, "hotspot_match_keys": {key: node["id"] for node in funcs.values() for key in node["hotspot_match_keys"]}}
     Path(out).parent.mkdir(parents=True, exist_ok=True); Path(out).write_text(json.dumps(graph, indent=2))
     return graph
 

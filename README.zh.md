@@ -26,7 +26,7 @@ All commands below use the repo root as working directory. Adjust paths if runni
 NPB 和 BOTS 目录结构。
 
 - `benchmark/NPB3.0-omp-C/` — NPB 3.0 structured OpenMP C 基准。每个程序目录包含 `XXX_#_omp.c`（基线）、`XXX_ori.c`（专家版）。
-- `benchmark/bots/` — BOTS 子树。`omp-tasks/` 下每个程序有 `Makefile`，`run/` 下有官方运行脚本。
+- `benchmark/bots/` — BOTS 子树。`omp-tasks/` 下每个程序有 `Makefile`，`run/` 下有官方运行脚本。`benchmark/bots/serial_repo/` 存放串行基线，用于和每个 BOTS 程序对比。用 `Method/gen_bots_serial.py` 重新生成。
 - `method_data/NPB/NPB_RepoOMP/` 和 `method_data/BOTS/BOTS_RepoOMP/` — `_aaai.c` 参考源码。
 
 NPB 构建由 `benchmark/NPB3.0-omp-C/Makefile` 完成。`make cg CLASS=W` 生成 `bin/cg.W`。

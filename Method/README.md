@@ -4,6 +4,14 @@
 
 Run from the repo root.
 
+## Function-scoped transformation
+
+Analysis records function name, file, inclusive line range, calls, global reads and writes, OpenMP use, loop classes, blockers, and stable evidence ID. Hotspots match by name plus file and line. Missing or ambiguous matches produce identity output.
+
+Only safe hotspot functions enter prompts. Independent functions share a batch only when ranges do not overlap, calls are absent in both directions, dependency matrix has no edge, and shared writes do not conflict. Unknown evidence stays serial. Rules and LLM candidates merge by source range. Edits outside target ranges or beyond OpenMP directives are rejected.
+
+Each batch must compile, pass workload verification, produce finite output with requested thread count, and have best timing no slower than same-workload baseline. Failed batches roll back to last accepted source. Audit files beside outputs record prompts, candidates, diffs, status, rejection reason, timing runs, hashes, and final hash.
+
 ## MAP, routing, STC
 
 ```bash
